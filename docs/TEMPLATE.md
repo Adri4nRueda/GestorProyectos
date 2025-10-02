@@ -34,7 +34,7 @@ Este es un proyecto base/template para crear aplicaciones web modernas con Larav
 1. Haz clic en "Use this template" en GitHub
 2. Crea tu nuevo repositorio
 3. Clona el nuevo repositorio
-4. Sigue la [guía de instalación](INSTALL.md)
+4. Sigue la [guía de instalación](./INSTALL.md)
 
 ### Opción 2: Clonar directamente
 ```bash
@@ -80,10 +80,12 @@ APP_NAME="Mi Nueva Aplicación"
 
 ## 📚 Documentación Incluida
 
-- **README.md** - Documentación principal completa
-- **INSTALL.md** - Guía de instalación rápida  
-- **PROJECT-CONFIG.md** - Configuraciones técnicas detalladas
-- **TEMPLATE.md** - Esta guía del template
+- **[README.md](../README.md)** - Documentación principal completa
+- **[docs/README.md](./README.md)** - Índice de toda la documentación
+- **[INSTALL.md](./INSTALL.md)** - Guía de instalación rápida  
+- **[PROJECT-CONFIG.md](./PROJECT-CONFIG.md)** - Configuraciones técnicas detalladas
+- **[TEMPLATE.md](./TEMPLATE.md)** - Esta guía del template
+- **[PROYECTO-COMPLETADO.md](./PROYECTO-COMPLETADO.md)** - Resumen final y casos de uso
 
 ## 🎯 Casos de Uso Ideales
 
