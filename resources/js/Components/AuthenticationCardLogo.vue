@@ -3,15 +3,15 @@ import { Link } from '@inertiajs/vue3';
 </script>
 
 <template>
-    <Link :href="'/'">
-        <svg
-            class="size-16"
-            viewBox="0 0 48 48"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-        >
-            <path d="M11.395 44.428C4.557 40.198 0 32.632 0 24 0 10.745 10.745 0 24 0a23.891 23.891 0 0113.997 4.502c-.2 17.907-11.097 33.245-26.602 39.926z" fill="#6875F5" />
-            <path d="M14.134 45.885A23.914 23.914 0 0024 48c13.255 0 24-10.745 24-24 0-3.516-.756-6.856-2.115-9.866-4.659 15.143-16.608 27.092-31.75 31.751z" fill="#6875F5" />
-        </svg>
+    <Link :href="'/'" class="flex items-center space-x-4 mb-8 group">
+        <div class="h-16 w-16 rounded-xl bg-gradient-to-br from-[#FF2D20] to-orange-500 flex items-center justify-center shadow-xl group-hover:shadow-2xl transition-all duration-300 group-hover:scale-105">
+            <svg class="h-8 w-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0C5.374 0 0 5.373 0 12s5.374 12 12 12 12-5.373 12-12S18.626 0 12 0zm5.568 13.8h-3.388c.185.837.32 1.859.32 2.4 0 .384-.03.8-.088 1.2h-8.824c-.058-.4-.088-.816-.088-1.2 0-.541.135-1.563.32-2.4H2.432c-.364-.8-.432-1.776-.432-2.4s.068-1.6.432-2.4h3.388c-.185-.837-.32-1.859-.32-2.4 0-.384.03-.8.088-1.2h8.824c.058.4.088.816.088 1.2 0 .541-.135 1.563-.32 2.4h3.388c.364.8.432 1.776.432 2.4s-.068 1.6-.432 2.4z"/>
+            </svg>
+        </div>
+        <div>
+            <h1 class="text-2xl font-bold text-white">Sistema Proyectos</h1>
+            <p class="text-white/60 text-sm">Plataforma de gestión empresarial</p>
+        </div>
     </Link>
 </template>

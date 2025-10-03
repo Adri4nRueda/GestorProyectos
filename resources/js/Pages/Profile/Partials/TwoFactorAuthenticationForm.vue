@@ -115,115 +115,117 @@ const disableTwoFactorAuthentication = () => {
         </template>
 
         <template #content>
-            <h3 v-if="twoFactorEnabled && ! confirming" class="text-lg font-medium text-gray-900">
-                Has habilitado la autenticación de dos factores.
-            </h3>
-
-            <h3 v-else-if="twoFactorEnabled && confirming" class="text-lg font-medium text-gray-900">
-                Termina de habilitar la autenticación de dos factores.
-            </h3>
-
-            <h3 v-else class="text-lg font-medium text-gray-900">
-                No has habilitado la autenticación de dos factores.
-            </h3>
-
-            <div class="mt-3 max-w-xl text-sm text-gray-600">
-                <p>
-                    Cuando la autenticación de dos factores está habilitada, se te pedirá un token seguro y aleatorio durante la autenticación. Puedes obtener este token desde la aplicación Google Authenticator de tu teléfono.
-                </p>
+            <div class="flex items-center justify-between p-4 rounded-lg bg-white/5 border border-white/10 mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center border border-green-500/30">
+                        <svg class="w-5 h-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 v-if="twoFactorEnabled && ! confirming" class="text-sm font-semibold text-white">
+                            2FA Habilitado
+                        </h3>
+                        <h3 v-else-if="twoFactorEnabled && confirming" class="text-sm font-semibold text-white">
+                            Finalizar Configuración
+                        </h3>
+                        <h3 v-else class="text-sm font-semibold text-white">
+                            2FA Deshabilitado
+                        </h3>
+                        <p class="text-xs text-white/60">
+                            <span v-if="twoFactorEnabled">Autenticación de dos factores activa</span>
+                            <span v-else>Mejora la seguridad de tu cuenta</span>
+                        </p>
+                    </div>
+                </div>
+                <div v-if="twoFactorEnabled" class="flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/20 border border-green-500/30">
+                    <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+                    <span class="text-green-300 text-xs font-medium">Activo</span>
+                </div>
             </div>
 
-            <div v-if="twoFactorEnabled">
-                <div v-if="qrCode">
-                    <div class="mt-4 max-w-xl text-sm text-gray-600">
-                        <p v-if="confirming" class="font-semibold">
-                            Para terminar de habilitar la autenticación de dos factores, escanea el siguiente código QR usando la aplicación autenticadora de tu teléfono o ingresa la clave de configuración y proporciona el código OTP generado.
+            <div v-if="twoFactorEnabled" class="space-y-3">
+                <div v-if="qrCode" class="p-3 rounded-lg bg-white/5 border border-white/10 max-w-lg mx-auto">
+                    <div class="text-xs text-white/60 mb-3">
+                        <p v-if="confirming">
+                            Escanea el código QR con Google Authenticator o ingresa la clave manualmente.
                         </p>
-
                         <p v-else>
-                            La autenticación de dos factores está ahora habilitada. Escanea el siguiente código QR usando la aplicación autenticadora de tu teléfono o ingresa la clave de configuración.
+                            2FA configurado. Guarda estos códigos de recuperación.
                         </p>
                     </div>
 
-                    <div class="mt-4 p-2 inline-block bg-white" v-html="qrCode" />
+                    <div class="flex flex-col gap-3 items-center">
+                        <div class="p-2 bg-white rounded-lg" v-html="qrCode" />
 
-                    <div v-if="setupKey" class="mt-4 max-w-xl text-sm text-gray-600">
-                        <p class="font-semibold">
-                            Clave de Configuración: <span v-html="setupKey"></span>
-                        </p>
+                        <div v-if="setupKey" class="w-full">
+                            <div class="text-xs text-white/50 mb-1">Clave Manual:</div>
+                            <div class="p-2 bg-white/10 rounded border border-white/20 font-mono text-xs text-white break-all">
+                                {{ setupKey }}
+                            </div>
+                        </div>
                     </div>
 
-                    <div v-if="confirming" class="mt-4">
-                        <InputLabel for="code" value="Código" />
-
+                    <div v-if="confirming" class="mt-3">
+                        <InputLabel for="code" value="Código de Verificación" />
                         <TextInput
                             id="code"
                             v-model="confirmationForm.code"
                             type="text"
                             name="code"
-                            class="block mt-1 w-1/2"
+                            class="block mt-1 w-full max-w-xs mx-auto"
+                            placeholder="123456"
                             inputmode="numeric"
                             autofocus
                             autocomplete="one-time-code"
                             @keyup.enter="confirmTwoFactorAuthentication"
                         />
-
                         <InputError :message="confirmationForm.errors.code" class="mt-2" />
                     </div>
                 </div>
 
-                <div v-if="recoveryCodes.length > 0 && ! confirming">
-                    <div class="mt-4 max-w-xl text-sm text-gray-600">
-                        <p class="font-semibold">
-                            Store these recovery codes in a secure password manager. They can be used to recover access to your account if your two factor authentication device is lost.
-                        </p>
+                <div v-if="recoveryCodes.length > 0 && ! confirming" class="p-3 rounded-lg bg-yellow-500/10 border border-yellow-500/20 max-w-md mx-auto">
+                    <div class="text-xs text-yellow-300 mb-2 font-medium text-center">
+                        Códigos de Recuperación - Guárdalos en lugar seguro
                     </div>
-
-                    <div class="grid gap-1 max-w-xl mt-4 px-4 py-4 font-mono text-sm bg-gray-100 rounded-lg">
-                        <div v-for="code in recoveryCodes" :key="code">
+                    <div class="grid grid-cols-2 gap-1 font-mono text-xs">
+                        <div v-for="code in recoveryCodes" :key="code" class="p-1 bg-black/20 rounded text-white/80 text-center">
                             {{ code }}
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="mt-5">
+            <div class="flex flex-wrap gap-2 mt-3">
                 <div v-if="! twoFactorEnabled">
                     <ConfirmsPassword @confirmed="enableTwoFactorAuthentication">
                         <PrimaryButton type="button" :class="{ 'opacity-25': enabling }" :disabled="enabling">
-                            Enable
+                            Habilitar 2FA
                         </PrimaryButton>
                     </ConfirmsPassword>
                 </div>
 
-                <div v-else>
+                <div v-else class="flex flex-wrap gap-2">
                     <ConfirmsPassword @confirmed="confirmTwoFactorAuthentication">
                         <PrimaryButton
                             v-if="confirming"
                             type="button"
-                            class="me-3"
                             :class="{ 'opacity-25': enabling || confirmationForm.processing }"
                             :disabled="enabling || confirmationForm.processing"
                         >
-                            Confirm
+                            Confirmar
                         </PrimaryButton>
                     </ConfirmsPassword>
 
                     <ConfirmsPassword @confirmed="regenerateRecoveryCodes">
-                        <SecondaryButton
-                            v-if="recoveryCodes.length > 0 && ! confirming"
-                            class="me-3"
-                        >
-                            Regenerate Recovery Codes
+                        <SecondaryButton v-if="recoveryCodes.length > 0 && ! confirming">
+                            Regenerar Códigos
                         </SecondaryButton>
                     </ConfirmsPassword>
 
                     <ConfirmsPassword @confirmed="showRecoveryCodes">
-                        <SecondaryButton
-                            v-if="recoveryCodes.length === 0 && ! confirming"
-                            class="me-3"
-                        >
-                            Show Recovery Codes
+                        <SecondaryButton v-if="recoveryCodes.length === 0 && ! confirming">
+                            Mostrar Códigos
                         </SecondaryButton>
                     </ConfirmsPassword>
 
@@ -233,7 +235,7 @@ const disableTwoFactorAuthentication = () => {
                             :class="{ 'opacity-25': disabling }"
                             :disabled="disabling"
                         >
-                            Cancel
+                            Cancelar
                         </SecondaryButton>
                     </ConfirmsPassword>
 
@@ -243,7 +245,7 @@ const disableTwoFactorAuthentication = () => {
                             :class="{ 'opacity-25': disabling }"
                             :disabled="disabling"
                         >
-                            Disable
+                            Deshabilitar
                         </DangerButton>
                     </ConfirmsPassword>
                 </div>
