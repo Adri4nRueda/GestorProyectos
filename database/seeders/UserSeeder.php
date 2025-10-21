@@ -26,7 +26,7 @@ class UserSeeder extends Seeder
 
         // Opcional: Crear usuario de prueba
         User::updateOrCreate(
-            ['email' => 'test@sistema.com'],
+            ['email' => '   '],
             [
                 'name' => 'Usuario Prueba',
                 'password' => Hash::make('test123'),
